@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LumaLane | Movies, Shows &amp; Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=20261130-v3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container navline">
+    <a class="brand" href="#home" data-scroll="home">
+      <span class="brand-icon">LL</span>
+      <span>Luma<span>Lane</span></span>
+    </a>
+
+    <button class="location" id="locationButton" type="button" title="Change City">
+      <span>⌖</span> <b id="currentCity">Mangaluru</b> <small>⌄</small>
+    </button>
+
+    <div class="searchbox">
+      <span>⌕</span>
+      <input id="searchMovies" placeholder="Search for movies, theatres and events">
+      <kbd>⌘ K</kbd>
+    </div>
+
+    <nav>
+      <a href="#movies" data-scroll="movies">Movies</a>
+      <a href="#events" data-scroll="events">Events</a>
+      <a href="#offers" data-scroll="offers">Offers</a>
+      <a href="#mybookings" data-scroll="mybookings">My Bookings</a>
+      <button type="button" id="adminOpenButton" class="admin-side-button" aria-label="Open administrator login">Admin</button>
+    </nav>
+  </div>
+</header>
+
+<div class="subnav">
+  <div class="container">
+    <a href="#movies" data-scroll="movies">Now Showing</a>
+    <a href="#coming" data-scroll="coming">Coming Soon</a>
+    <a href="#events" data-scroll="events">Live Events</a>
+    <a href="#offers" data-scroll="offers">Offers</a>
+    <a href="#mybookings" data-scroll="mybookings">My Tickets</a>
+    <a href="#footer" data-scroll="footer">Help</a>
+  </div>
+</div>
+
+<main id="home">
+  <section class="hero container">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR CITY. YOUR MOVIES.</span>
+      <h1>Big stories.<br><em>Better on the big screen.</em></h1>
+      <p>Find the perfect show, pick your favourite seats and make it a movie night.</p>
+      <div class="hero-actions">
+        <a class="btn-red" href="#movies" data-scroll="movies">Explore movies <b>→</b></a>
+        <span class="hero-note">✦ Easy booking · Instant confirmation</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-poster poster-one"></div>
+      <div class="hero-poster poster-two"></div>
+      <div class="hero-sticker">MOVIE<br>NIGHT<br><b>✓</b></div>
+      <div class="hero-caption">
+        <b>Lights. Camera. You.</b>
+        <small>Your next favourite memory starts here.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="container promo-row">
+    <div class="promo-card promo-red">
+      <div>
+        <small>THIS WEEKEND</small>
+        <h3>Make it a<br>movie weekend.</h3>
+        <a href="#movies" data-scroll="movies">Book your seats →</a>
+      </div>
+      <div class="promo-emoji">🍿</div>
+    </div>
+    <div class="promo-card promo-peach">
+      <div>
+        <small>THE CINEMA EXPERIENCE</small>
+        <h3>Your seat.<br>Your big moment.</h3>
+        <a href="#movies" data-scroll="movies">Explore shows →</a>
+      </div>
+      <div class="film-strip">▶</div>
+    </div>
+  </section>
+
+  <section class="section container" id="movies">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">PICK YOUR SHOW</span>
+        <h2>Recommended movies</h2>
+        <p>Click any movie to view synopsis, cast, ratings &amp; trailer preview before booking</p>
+      </div>
+      <button type="button" class="btn-link-reset text-link" id="viewAllMoviesBtn">View all movies →</button>
+    </div>
+
+    <div class="filter-row">
+      <button type="button" class="filter active" data-filter="All">All</button>
+      <button type="button" class="filter" data-filter="Kannada">Kannada</button>
+      <button type="button" class="filter" data-filter="Hindi">Hindi</button>
+      <button type="button" class="filter" data-filter="English">English</button>
+      <button type="button" class="filter" data-filter="Tamil">Tamil</button>
+      <button type="button" class="filter" data-filter="Malayalam">Malayalam</button>
+      <span class="ms-auto city-label">Showing in <b id="filterCity">Mangaluru</b></span>
+    </div>
+
+    <div class="movie-grid" id="movieGrid"></div>
+  </section>
+
+  <section class="wide-feature" id="coming">
+    <div class="container feature-inner">
+      <div>
+        <span class="eyebrow">COMING SOON</span>
+        <h2>Something exciting<br>is on its way.</h2>
+        <p>Keep your popcorn ready. The next big releases are almost here.</p>
+        <a class="btn-outline" href="#movies" data-scroll="movies">Explore movies</a>
+      </div>
+      <div class="coming-posters">
+        <img id="comingPoster1" src="/images/posters/coming-toxic.jpg" alt="Upcoming action release poster">
+        <img id="comingPoster2" src="/images/posters/coming-interstellar.jpg" alt="Upcoming sci-fi release poster">
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="events">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">MORE THAN MOVIES</span>
+        <h2>Discover live experiences</h2>
+        <p>Click a category to explore upcoming shows and reserve passes</p>
+      </div>
+    </div>
+    <div class="event-grid">
+      <div class="event-tile event-1" role="button" tabindex="0" data-event-category="comedy">
+        <span>01 / LAUGH OUT LOUD</span>
+        <h3>Comedy<br>shows</h3>
+        <b>Explore events ↗</b>
+      </div>
+      <div class="event-tile event-2" role="button" tabindex="0" data-event-category="music">
+        <span>02 / FEEL THE BEAT</span>
+        <h3>Music<br>concerts</h3>
+        <b>Explore events ↗</b>
+      </div>
+      <div class="event-tile event-3" role="button" tabindex="0" data-event-category="workshop">
+        <span>03 / LEARN &amp; CREATE</span>
+        <h3>Workshops<br>&amp; more</h3>
+        <b>Explore events ↗</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer-band" id="offers">
+    <div class="container offer-inner">
+      <div>
+        <span class="eyebrow">A LITTLE EXTRA JOY</span>
+        <h2>Good movies. Better offers.</h2>
+        <p>Check out special deals on your next booking.</p>
+      </div>
+      <div class="offer-coupon">
+        <span>🎟</span>
+        <div>
+          <b>WAVEFIRST</b>
+          <small>Demo offer · 10% off your first booking</small>
+        </div>
+        <button type="button" id="copyOffer">Copy code</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container bookings-section" id="mybookings">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">YOUR CINEMA PLANS</span>
+        <h2>My bookings</h2>
+        <p>Click <b>View Ticket</b> on any booking to open your full e-ticket &amp; seat details</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="button" class="btn-light text-danger" id="clearAllBookingsBtn">Reset / Clear All Bookings</button>
+        <button type="button" class="btn-light" id="refreshBookings">Refresh bookings ↻</button>
+      </div>
+    </div>
+    <div id="bookingList" class="booking-list">
+      <div class="empty-state">🎬<b>No bookings yet</b><span>Your movie tickets will appear here after booking.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#home" data-scroll="home">
+      <span class="brand-icon">LL</span>
+      <span>Luma<span>Lane</span></span>
+    </a>
+    <p>Your movie night, made memorable.</p>
+    <small>© 2026 LumaLane · Student mini project · Alva's Institute of Engineering and Technology, Mijar</small>
+  </div>
+</footer>
+
+<div class="modal fade" id="locationModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <small class="eyebrow">SELECT LOCATION</small>
+          <h5 class="modal-title">Choose your city</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-muted mb-3">Select a city to view local cinemas, showtimes and live events.</p>
+        <div class="d-grid gap-2">
+          <button type="button" class="btn-light city-choice" data-city="Mangaluru">📍 Mangaluru <small class="text-muted ms-2">(3 Cinemas · 9+ Shows)</small></button>
+          <button type="button" class="btn-light city-choice" data-city="Udupi">📍 Udupi <small class="text-muted ms-2">(2 Cinemas · 6+ Shows)</small></button>
+          <button type="button" class="btn-light city-choice" data-city="Bengaluru">📍 Bengaluru <small class="text-muted ms-2">(3 Cinemas · 12+ Shows)</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="ticketDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <small class="eyebrow">LUMALANE M-TICKET</small>
+          <h5 class="modal-title">Your Booking Ticket</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="ticketDetailBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="adminModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" id="adminModalDialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <small class="eyebrow">LUMALANE STAFF PORTAL</small>
+          <h5 class="modal-title" id="adminModalHeading">Administrator Verification</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="adminLogin" class="admin-login">
+          <span class="eyebrow">RESTRICTED ACCESS</span>
+          <h2>Admin Sign In</h2>
+          <p>Enter the administrator password to manage bookings, verify ticket check-ins, and update the movie catalogue.</p>
+          <form id="adminLoginForm">
+            <label for="adminPassword">Admin Password</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password" required>
+            <small class="text-muted" style="font-size:11px">Default demo password: <code>LumaAdmin@123</code></small>
+            <button class="modal-next mt-2" type="submit">Unlock Admin Dashboard →</button>
+            <small id="adminLoginError" role="alert" class="text-danger fw-bold"></small>
+          </form>
+        </div>
+
+        <div id="adminPanel" hidden>
+          <div class="section-head mb-3">
+            <div>
+              <span class="eyebrow">THEATRE OPERATIONS</span>
+              <h2>Admin Dashboard</h2>
+              <p>Confirm ticket arrivals, edit booking details, filter reports, or delete records.</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn-light" id="refreshAdmin">Refresh ↻</button>
+              <button type="button" class="btn-light text-danger" id="adminLogout">Lock &amp; Log out</button>
+            </div>
+          </div>
+
+          <div class="admin-stats">
+            <div class="admin-stat"><small>Total Bookings</small><strong id="adminBookings">0</strong></div>
+            <div class="admin-stat"><small>Tickets Booked</small><strong id="adminTickets">0</strong></div>
+            <div class="admin-stat"><small>Total Revenue</small><strong id="adminRevenue">₹0</strong></div>
+          </div>
+
+          <div class="admin-filter-bar mb-3">
+            <input type="text" id="adminFilterCustomer" placeholder="Filter by Customer Name...">
+            <input type="text" id="adminFilterMovie" placeholder="Filter by Movie Name...">
+            <input type="date" id="adminFilterDate">
+            <button type="button" class="btn-light" id="adminApplyFilter">Search Reports</button>
+            <button type="button" class="btn-light" id="adminResetFilter">Show All</button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="table admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Movie</th>
+                  <th>Date &amp; Time</th>
+                  <th>Seats</th>
+                  <th>Amount</th>
+                  <th>Arrival / Ticket Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingRows">
+                <tr><td colspan="8">Loading bookings…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="adminEditBox" class="admin-edit-box mt-3" hidden>
+            <h6 class="fw-bold mb-2">Edit Booking #<span id="editBookingIdLabel"></span></h6>
+            <form id="adminEditForm" class="row g-2 align-items-end">
+              <input type="hidden" id="editBookingId">
+              <div class="col-md-3">
+                <label class="small fw-bold">Customer Name</label>
+                <input type="text" id="editCustomerName" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-md-3">
+                <label class="small fw-bold">Movie Name</label>
+                <input type="text" id="editMovieName" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-md-2">
+                <label class="small fw-bold">Show Date</label>
+                <input type="date" id="editShowDate" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-md-2">
+                <label class="small fw-bold">Show Time</label>
+                <input type="text" id="editShowTime" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-md-2">
+                <label class="small fw-bold">Seats</label>
+                <input type="number" id="editSeatsBooked" min="1" max="10" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-12 d-flex gap-2 mt-2">
+                <button type="submit" class="modal-next py-1 px-3">Save Changes</button>
+                <button type="button" class="btn-light py-1 px-3" id="cancelEditBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-movies">
+            <h3>Movie Catalogue Management</h3>
+            <p>Add new movies to the customer storefront.</p>
+            <form id="addMovieForm">
+              <input id="newMovieName" placeholder="Movie title" required>
+              <select id="newMovieLanguage">
+                <option>Kannada</option>
+                <option>Hindi</option>
+                <option>English</option>
+                <option>Tamil</option>
+                <option>Malayalam</option>
+              </select>
+              <input id="newMovieGenre" placeholder="Genre (e.g. Action · Drama)" required>
+              <button class="modal-next" type="submit">Add Movie</button>
+            </form>
+            <div id="adminMovieList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="movieDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <small class="eyebrow">MOVIE OVERVIEW &amp; PREVIEW</small>
+          <h5 class="modal-title" id="movieDetailModalTitle">Movie Details</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="movieDetailsBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <small class="eyebrow">LIVE EXPERIENCES</small>
+          <h5 class="modal-title" id="eventModalTitle">Live Experiences</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="eventModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <small class="eyebrow">LUMALANE BOOKING</small>
+          <h5 class="modal-title" id="modalTitle">Choose your show</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast" role="status" aria-live="polite">
+    <div class="toast-body" id="toastText">Done</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/app.js?v=20261130-v3"></script>
+</body>
+</html>
