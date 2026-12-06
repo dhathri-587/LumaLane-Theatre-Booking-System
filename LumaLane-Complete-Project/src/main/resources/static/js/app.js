@@ -830,15 +830,15 @@ function renderStep() {
           <p class="step-note">Enter your name to issue your e-ticket.</p>
           <div class="field">
             <label for="custName">Full Name *</label>
-            <input id="custName" placeholder="Enter your full name" value="${escapeHtml(booking.name)}" required>
+            <input id="custName" type="text" autocomplete="name" placeholder="Enter your full name (alphabets only, e.g., Gayatri)" pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Name can contain letters and spaces only" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '').replace(/\s{2,}/g, ' ')" value="${escapeHtml(booking.name)}" required>
           </div>
           <div class="field">
             <label for="custEmail">Email Address</label>
             <input id="custEmail" type="email" placeholder="you@example.com" value="${escapeHtml(booking.email)}">
           </div>
           <div class="field">
-            <label for="custPhone">Mobile Number</label>
-            <input id="custPhone" placeholder="10-digit mobile number" value="${escapeHtml(booking.phone)}">
+            <label for="custPhone">Mobile Number *</label>
+            <input id="custPhone" type="tel" inputmode="numeric" autocomplete="tel" minlength="10" maxlength="10" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" title="Mobile number must contain exactly 10 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" onpaste="setTimeout(() => { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); }, 0)" value="${escapeHtml(booking.phone)}" required>
           </div>
         </div>
         <div class="summary-box">
@@ -875,6 +875,17 @@ async function saveBooking() {
   booking.phone = document.getElementById('custPhone').value.trim();
   if (!booking.name) {
     toast('Please enter your full name');
+    document.getElementById('custName').focus();
+    return;
+  }
+  if (!/^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(booking.name)) {
+    toast('Error: Full Name must contain only alphabets (e.g., Gayatri)');
+    document.getElementById('custName').focus();
+    return;
+  }
+  if (!/^\d{10}$/.test(booking.phone)) {
+    toast('Error: Please enter exactly 10 digits for the mobile number');
+    document.getElementById('custPhone').focus();
     return;
   }
 
@@ -1199,8 +1210,14 @@ document.getElementById('cancelEditBtn')?.addEventListener('click', () => {
 document.getElementById('adminEditForm')?.addEventListener('submit', async e => {
   e.preventDefault();
   const id = document.getElementById('editBookingId').value;
+  const editedName = document.getElementById('editCustomerName').value.trim();
+  if (!/^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(editedName)) {
+    toast('Error: Customer Name must contain only alphabets (e.g., Gayatri)');
+    document.getElementById('editCustomerName').focus();
+    return;
+  }
   const payload = {
-    customerName: document.getElementById('editCustomerName').value.trim(),
+    customerName: editedName,
     movieName: document.getElementById('editMovieName').value.trim(),
     showDate: document.getElementById('editShowDate').value,
     showTime: document.getElementById('editShowTime').value.trim(),
