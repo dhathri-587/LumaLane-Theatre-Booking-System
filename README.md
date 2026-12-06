@@ -1,38 +1,74 @@
-# LumaLane – Theatre Ticket Booking System
+# 🎬 LumaLane – Theatre Ticket Booking System
 
-An online theatre ticket booking management system developed using **Java, Spring Boot, MySQL, HTML, CSS and JavaScript**.
+LumaLane is an online theatre ticket booking management system developed using Java, Spring Boot, MySQL, HTML, CSS, and JavaScript. It allows users to browse movies, select showtimes, choose seats, and book theatre tickets online.
 
 ## 🌐 Live Website
-[Click here to open LumaLane](https://lumalane-theatre-booking-system-production-73f0955d.up.railway.app/)
+
+**[Click Here to Visit LumaLane](https://lumalane-theatre-booking-system-production-73f0955d.up.railway.app/)**
 
 ## 💻 GitHub Repository
-[View Source Code](https://github.com/dhathri-587/LumaLane-Theatre-Booking-System)
+
+[View Source Code on GitHub](https://github.com/dhathri-587/LumaLane-Theatre-Booking-System)
 
 ## ✨ Features
-- Browse available movies
-- Select theatre and showtimes
-- Choose seats and book tickets
-- Calculate booking amount
-- View booking details
-- Admin booking management
+
+- Browse available movies.
+- Select theatre and showtimes.
+- Choose the number of seats.
+- Automatic seat selection.
+- Book theatre tickets online.
+- Validate customer name and 10-digit phone number.
+- Calculate total ticket amount.
+- View booking details.
+- Admin booking management.
+- Store booking information in MySQL database.
 
 ## 🛠️ Technologies Used
-- Java
-- Spring Boot
-- Spring Data JPA
-- MySQL
-- HTML
-- CSS
+
+**Frontend**
+- HTML5
+- CSS3
 - JavaScript
+
+**Backend**
+- Java 21
+- Spring Boot 3.3.5
+- Spring Data JPA
+- Hibernate
+
+**Database**
+- MySQL
+
+**Tools and Deployment**
+- Eclipse IDE
 - Maven
-- Railway (Cloud Deployment)
+- Git and GitHub
+- Railway Cloud Platform
+
+## 🗄️ Database
+
+MySQL is used to store theatre booking information, including customer details, movie name, selected seats, show date, showtime, and booking amount.
 
 ## 🚀 Deployment
-The application is deployed using Railway and connected to a MySQL database.
 
-## 👩‍💻 Project
-**LumaLane – Theatre Ticket Booking System**
+The application is deployed on **Railway Cloud Platform** and connected to a MySQL database.
 
+**Live Application:**  
+https://lumalane-theatre-booking-system-production-73f0955d.up.railway.app/
+
+## 👩‍💻 Project Information
+
+**Project Title:** LumaLane – Theatre Ticket Booking System
+
+**Project Type:** Spring Boot Mini Project
+
+**Programming Language:** Java
+
+**Deployment Platform:** Railway
+
+---
+
+*Developed as an academic mini project.*
 
 <img width="2478" height="1310" alt="Screenshot 2026-12-01 150048" src="https://github.com/user-attachments/assets/a4adbdb4-c33f-4293-b0c8-f2f389eeab51" />
 <img width="2496" height="1326" alt="Screenshot 2026-12-01 150019" src="https://github.com/user-attachments/assets/8987b31a-4b21-4680-afdf-71cea336e29d" />
