@@ -25,21 +25,21 @@ LumaLane is an online theatre ticket booking management system developed using J
 
 ## 🛠️ Technologies Used
 
-**Frontend**
+### Frontend
 - HTML5
 - CSS3
 - JavaScript
 
-**Backend**
+### Backend
 - Java 21
 - Spring Boot 3.3.5
 - Spring Data JPA
 - Hibernate
 
-**Database**
+### Database
 - MySQL
 
-**Tools and Deployment**
+### Tools and Deployment
 - Eclipse IDE
 - Maven
 - Git and GitHub
@@ -51,20 +51,17 @@ MySQL is used to store theatre booking information, including customer details, 
 
 ## 🚀 Deployment
 
-The application is deployed on **Railway Cloud Platform** and connected to a MySQL database.
+The application is deployed on the **Railway Cloud Platform** and connected to a MySQL database.
 
 **Live Application:**  
-https://lumalane-theatre-booking-system-production-73f0955d.up.railway.app/
+[https://lumalane-theatre-booking-system-production-73f0955d.up.railway.app/](https://lumalane-theatre-booking-system-production-73f0955d.up.railway.app/)
 
 ## 👩‍💻 Project Information
 
-**Project Title:** LumaLane – Theatre Ticket Booking System
-
-**Project Type:** Spring Boot Mini Project
-
-**Programming Language:** Java
-
-**Deployment Platform:** Railway
+- **Project Title:** LumaLane – Theatre Ticket Booking System
+- **Project Type:** Spring Boot Mini Project
+- **Programming Language:** Java
+- **Deployment Platform:** Railway
 
 ---
 
