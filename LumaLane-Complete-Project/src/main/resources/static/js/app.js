@@ -1314,3 +1314,4 @@ document.getElementById('addMovieForm')?.addEventListener('submit', e => {
 
 renderMovieCatalogue();
 loadBookings();
+// LumaLane latest validation deployment
